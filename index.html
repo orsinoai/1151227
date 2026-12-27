@@ -1,1 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#120d0d">
+  <meta name="description" content="謝謝 2026，迎接更好的 2027。一起回顧這一年的努力與收穫，收藏祝福，寫下新年的願望。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="謝謝 2026，迎接更好的 2027｜歲末・新章">
+  <meta property="og:description" content="把今年的故事收進心裡，把明年的希望帶在身邊。">
+  <title>謝謝 2026，迎接更好的 2027｜歲末・新章</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23120d0d'/%3E%3Cpath d='M50 9 59 38 89 50 59 62 50 91 41 62 11 50 41 38Z' fill='%23e8bd68'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23a52e38'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #120d0d;
+      --night-2: #1b1112;
+      --wine: #76212b;
+      --red: #b83a43;
+      --red-light: #db7375;
+      --gold: #e8bd68;
+      --gold-bright: #ffe4a6;
+      --gold-deep: #a97931;
+      --cream: #fff7e9;
+      --muted: #c4b6a5;
+      --line: rgba(232, 189, 104, .22);
+      --panel: rgba(255, 247, 233, .055);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --max: 1160px;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 82% 8%, rgba(126, 37, 45, .22), transparent 32rem),
+        radial-gradient(ellipse at 12% 42%, rgba(180, 126, 48, .08), transparent 34rem),
+        var(--night);
+      font-family: var(--sans);
+      line-height: 1.8;
+      letter-spacing: .025em;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .16;
+      background-image: radial-gradient(rgba(255,255,255,.28) .55px, transparent .55px);
+      background-size: 7px 7px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 4px;
+    }
+    ::selection { color: var(--night); background: var(--gold); }
+    .skip-link {
+      position: fixed; left: 12px; top: 12px; z-index: 1000;
+      padding: 10px 16px; color: var(--night); background: var(--gold-bright);
+      border-radius: 8px; transform: translateY(-160%); transition: transform .2s;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--gold); font-size: .76rem; font-weight: 700;
+      letter-spacing: .24em; text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 25px; height: 1px; background: currentColor; opacity: .7; }
+    .gold-text { color: var(--gold-bright); }
+    .muted { color: var(--muted); }
+
+    /* Navigation */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(18, 13, 13, .82);
+      border-bottom: 1px solid rgba(232, 189, 104, .13);
+      backdrop-filter: blur(18px);
+    }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 1.12rem; letter-spacing: .14em; white-space: nowrap; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: var(--night); background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep)); clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%); font-size: .7rem; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); color: #d7c8b6; font-size: .85rem; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .nav-cta { padding: 9px 17px; color: var(--night); background: linear-gradient(135deg, var(--gold-bright), var(--gold)); border-radius: 999px; font-weight: 800; }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--gold-bright); background: transparent; border-radius: 10px; padding: 8px 11px; }
+
+    /* Hero */
+    .hero { position: relative; min-height: 690px; display: grid; align-items: center; isolation: isolate; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; z-index: -2; width: min(70vw, 760px); aspect-ratio: 1;
+      right: max(-12vw, -150px); top: 50%; transform: translateY(-48%);
+      border-radius: 50%; background: radial-gradient(circle, rgba(170, 42, 52, .23), rgba(117, 28, 38, .08) 46%, transparent 70%);
+    }
+    .hero::after {
+      content: "2027"; position: absolute; z-index: -1; right: max(1vw, 20px); bottom: -95px;
+      color: rgba(232, 189, 104, .045); font-family: Georgia, serif; font-weight: 700;
+      font-size: clamp(13rem, 34vw, 31rem); line-height: 1; letter-spacing: -.09em;
+      pointer-events: none;
+    }
+    .hero-inner { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 56px; padding-block: 90px 110px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-kicker { margin: 0 0 22px; color: var(--gold); font-size: .82rem; letter-spacing: .28em; }
+    h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: 1.24; letter-spacing: .055em; }
+    h1 .year-line { display: block; margin-top: 12px; color: var(--gold-bright); font-size: .72em; letter-spacing: .12em; }
+    .hero-lead { max-width: 570px; margin: 27px 0 0; color: #d4c6b5; font-size: clamp(1rem, 1.6vw, 1.13rem); line-height: 2.1; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 12px 23px; border-radius: 999px;
+      border: 1px solid transparent; font-weight: 800; font-size: .9rem;
+      transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #24150d; background: linear-gradient(135deg, #ffe6ad, #dcae57); box-shadow: 0 9px 30px rgba(214, 168, 79, .18); }
+    .btn-primary:hover { box-shadow: 0 12px 34px rgba(214, 168, 79, .3); }
+    .btn-outline { color: var(--gold-bright); border-color: rgba(232,189,104,.5); background: rgba(255,255,255,.025); }
+    .btn-outline:hover { background: rgba(232,189,104,.1); border-color: var(--gold); }
+    .hero-note { margin-top: 26px; color: #998c7f; font-size: .78rem; letter-spacing: .08em; }
+    .hero-art { min-height: 430px; position: relative; display: grid; place-items: center; }
+    .halo { position: absolute; width: min(34vw, 390px); aspect-ratio: 1; border: 1px solid rgba(232,189,104,.22); border-radius: 50%; box-shadow: 0 0 60px rgba(232,189,104,.07), inset 0 0 60px rgba(232,189,104,.04); }
+    .halo::before, .halo::after { content: ""; position: absolute; inset: 7%; border: 1px dashed rgba(232,189,104,.2); border-radius: 50%; }
+    .halo::after { inset: 18%; border-style: solid; border-color: rgba(184,58,67,.35); }
+    .hero-medallion {
+      position: relative; width: min(25vw, 285px); min-width: 220px; aspect-ratio: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: 50%; border: 1px solid rgba(255,226,165,.72);
+      background: radial-gradient(circle at 32% 25%, rgba(255,235,191,.25), transparent 30%), linear-gradient(145deg, #8e3437, #381a1c 62%, #160f10);
+      box-shadow: 0 0 0 9px rgba(232,189,104,.055), 0 0 0 22px rgba(232,189,104,.028), 0 24px 90px rgba(0,0,0,.55), inset 0 0 45px rgba(255,218,154,.12);
+      text-align: center;
+    }
+    .medallion-small { color: var(--gold); font-size: .72rem; letter-spacing: .35em; }
+    .medallion-year { margin: 4px 0 0; color: var(--gold-bright); font-family: Georgia, serif; font-size: clamp(3rem, 6vw, 5rem); line-height: 1.15; text-shadow: 0 5px 24px rgba(0,0,0,.45); }
+    .medallion-caption { margin-top: 9px; color: #f8e5c7; font-family: var(--serif); letter-spacing: .28em; font-size: .88rem; }
+    .orbit-star { position: absolute; color: var(--gold-bright); text-shadow: 0 0 18px rgba(255,220,150,.8); animation: twinkle 3s ease-in-out infinite; }
+    .star-a { top: 12%; left: 14%; font-size: 2rem; }
+    .star-b { top: 22%; right: 7%; font-size: 1.2rem; animation-delay: .7s; }
+    .star-c { bottom: 14%; left: 8%; font-size: 1.3rem; animation-delay: 1.2s; }
+    .star-d { bottom: 18%; right: 14%; font-size: 2rem; animation-delay: 1.8s; }
+    @keyframes twinkle { 0%,100% { opacity: .45; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.18) rotate(18deg); } }
+
+    /* Countdown */
+    .countdown-band { position: relative; z-index: 3; margin-top: -38px; }
+    .countdown-card {
+      display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 30px;
+      padding: 26px 34px; border: 1px solid rgba(232,189,104,.34); border-radius: 20px;
+      background: linear-gradient(105deg, rgba(103,29,37,.92), rgba(39,20,19,.97) 65%, rgba(105,65,29,.55));
+      box-shadow: var(--shadow);
+    }
+    .countdown-label { margin: 0; color: var(--gold-bright); font-family: var(--serif); font-size: 1.25rem; }
+    .countdown-sub { margin: 4px 0 0; color: #d5c1ac; font-size: .82rem; }
+    .countdown { display: flex; justify-content: flex-end; gap: clamp(10px, 2.5vw, 25px); }
+    .time-unit { min-width: 54px; text-align: center; }
+    .time-unit strong { display: block; color: var(--gold-bright); font-family: Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .time-unit span { color: #c4ad91; font-size: .72rem; letter-spacing: .16em; }
+    .countdown-message { grid-column: 1 / -1; margin: 0; color: var(--gold-bright); text-align: center; }
+
+    /* Sections */
+    .section { position: relative; padding-block: 112px; }
+    .section-heading { max-width: 720px; margin: 0 auto 54px; text-align: center; }
+    .section-heading h2 { margin: 16px 0 14px; font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.35; letter-spacing: .08em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .section-heading .gold-rule { width: 64px; height: 2px; margin: 24px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .intro-quote { max-width: 860px; margin: -13px auto 48px; color: #e6d6c1; text-align: center; font-family: var(--serif); font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 2; }
+    .intro-quote em { color: var(--gold-bright); font-style: normal; }
+
+    /* Reflection */
+    .reflection-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .reflection-card {
+      position: relative; min-height: 230px; padding: 27px 23px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 17px; background: var(--panel);
+      transition: transform .25s, border-color .25s, background .25s;
+    }
+    .reflection-card::after { content: attr(data-number); position: absolute; right: 13px; bottom: -27px; color: rgba(232,189,104,.07); font-family: Georgia,serif; font-size: 8rem; line-height: 1; }
+    .reflection-card:hover { transform: translateY(-6px); border-color: rgba(232,189,104,.55); background: rgba(255,247,233,.085); }
+    .reflection-icon { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 19px; border: 1px solid rgba(232,189,104,.35); border-radius: 50%; color: var(--gold-bright); font-size: 1.15rem; }
+    .reflection-card h3 { margin: 0 0 8px; color: var(--gold-bright); font-family: var(--serif); font-size: 1.25rem; font-weight: 500; }
+    .reflection-card p { position: relative; z-index: 1; margin: 0; color: #c6b8a8; font-size: .88rem; }
+    .reflection-note { margin: 34px auto 0; padding: 23px 28px; max-width: 850px; border-left: 2px solid var(--red-light); color: #d9c9b5; background: linear-gradient(90deg, rgba(184,58,67,.12), transparent); }
+
+    /* Blessing cards */
+    .blessings-section { background: linear-gradient(180deg, transparent, rgba(101,31,37,.12) 20%, rgba(101,31,37,.12) 80%, transparent); }
+    .blessing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .blessing-card {
+      min-height: 250px; border: 1px solid rgba(232,189,104,.27); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,247,233,.075), rgba(255,247,233,.025));
+      overflow: hidden; transition: transform .25s, border-color .25s;
+    }
+    .blessing-card:hover { transform: translateY(-5px); border-color: rgba(232,189,104,.65); }
+    .blessing-card summary { list-style: none; min-height: 250px; padding: 29px 28px; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; }
+    .blessing-card summary::-webkit-details-marker { display: none; }
+    .blessing-symbol { color: var(--gold); font-size: 1.55rem; }
+    .blessing-card h3 { margin: 18px 0 7px; font-family: var(--serif); color: var(--gold-bright); font-size: 1.35rem; font-weight: 500; }
+    .blessing-card p { margin: 0; color: #c7b8a6; font-size: .9rem; }
+    .blessing-more { margin-top: auto; padding-top: 20px; color: var(--red-light); font-size: .78rem; letter-spacing: .12em; }
+    .blessing-detail { padding: 0 28px 27px; margin-top: -11px; color: #f0dfc9; font-family: var(--serif); line-height: 2; }
+    .blessing-card[open] { background: linear-gradient(145deg, rgba(125,37,46,.34), rgba(255,247,233,.04)); }
+
+    /* Outlook */
+    .outlook-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .outlook-item { display: grid; grid-template-columns: 58px 1fr; gap: 18px; padding: 25px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,247,233,.035); }
+    .outlook-number { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; color: var(--night); background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep)); font-family: Georgia,serif; font-size: 1.2rem; }
+    .outlook-item h3 { margin: 0 0 6px; color: var(--gold-bright); font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+    .outlook-item p { margin: 0; color: #c7b8a6; font-size: .9rem; }
+    .outlook-action { display: inline-block; margin-top: 10px; color: var(--red-light); font-size: .82rem; }
+
+    /* Wish maker */
+    .wish-section { padding-bottom: 125px; }
+    .wish-shell {
+      display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: start;
+      padding: clamp(26px, 5vw, 52px); border: 1px solid rgba(232,189,104,.38); border-radius: 24px;
+      background: radial-gradient(circle at 0% 0%, rgba(184,58,67,.22), transparent 43%), linear-gradient(145deg, rgba(255,247,233,.07), rgba(255,247,233,.025));
+      box-shadow: var(--shadow);
+    }
+    .wish-copy h2 { margin: 15px 0 15px; font-family: var(--serif); font-size: clamp(2rem, 3.7vw, 2.9rem); line-height: 1.4; font-weight: 500; }
+    .wish-copy p { color: #c8b9a7; }
+    .wish-seal { width: 92px; height: 92px; display: grid; place-items: center; margin-top: 30px; border: 1px solid rgba(232,189,104,.6); border-radius: 50%; color: var(--gold-bright); background: rgba(118,33,43,.45); font-family: var(--serif); font-size: 1.1rem; letter-spacing: .1em; box-shadow: 0 0 0 8px rgba(232,189,104,.05), 0 0 0 16px rgba(232,189,104,.025); transform: rotate(-9deg); }
+    .wish-form { display: grid; gap: 17px; }
+    .field-label { display: block; margin-bottom: 7px; color: var(--gold-bright); font-size: .85rem; font-weight: 700; }
+    .field-input, .field-textarea {
+      width: 100%; border: 1px solid rgba(232,189,104,.3); border-radius: 12px;
+      color: var(--cream); background: rgba(9,7,7,.42); padding: 13px 15px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field-input::placeholder, .field-textarea::placeholder { color: #82766b; }
+    .field-input:focus, .field-textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,189,104,.1); }
+    .field-textarea { min-height: 118px; resize: vertical; line-height: 1.8; }
+    .field-help { display: flex; justify-content: space-between; gap: 10px; margin-top: 5px; color: #9f9182; font-size: .72rem; }
+    .goal-list { display: grid; gap: 9px; }
+    .goal-row { display: grid; grid-template-columns: 25px 1fr; align-items: center; gap: 10px; }
+    .goal-row input { accent-color: var(--gold); width: 17px; height: 17px; }
+    .goal-row .field-input { padding: 9px 12px; }
+    .wish-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .btn-small { min-height: 42px; padding: 9px 17px; font-size: .82rem; }
+    .status-message { min-height: 25px; margin: 0; color: var(--gold-bright); font-size: .8rem; }
+    .privacy-note { margin: 0; color: #988b7e; font-size: .72rem; }
+
+    /* Closing */
+    .closing { position: relative; padding: 94px 24px 84px; text-align: center; overflow: hidden; border-top: 1px solid rgba(232,189,104,.14); background: radial-gradient(ellipse at center bottom, rgba(129,36,44,.25), transparent 65%); }
+    .closing::before, .closing::after { content: "✦"; position: absolute; color: rgba(232,189,104,.22); font-size: 8rem; }
+    .closing::before { left: 7%; top: 15%; }
+    .closing::after { right: 7%; bottom: 10%; font-size: 5rem; }
+    .closing h2 { margin: 17px 0 14px; font-family: var(--serif); font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.4; font-weight: 500; }
+    .closing p { max-width: 650px; margin: 0 auto; color: #c9b9a7; }
+    .closing-signature { margin-top: 29px !important; color: var(--gold) !important; letter-spacing: .22em; font-size: .82rem; }
+    .site-footer { padding: 21px 24px; border-top: 1px solid rgba(232,189,104,.1); color: #8f8275; text-align: center; font-size: .72rem; }
+    .back-top { position: fixed; right: 22px; bottom: 22px; z-index: 80; width: 46px; height: 46px; border: 1px solid rgba(232,189,104,.5); border-radius: 50%; color: var(--gold-bright); background: rgba(25,15,15,.88); box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transform: translateY(10px); transition: .25s; }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .toast { position: fixed; left: 50%; bottom: 27px; z-index: 200; transform: translate(-50%, 20px); padding: 11px 18px; border: 1px solid rgba(232,189,104,.5); border-radius: 999px; color: var(--gold-bright); background: #241718; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .25s; font-size: .84rem; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .sparkle { position: fixed; z-index: 180; pointer-events: none; color: var(--gold-bright); font-size: 18px; animation: sparkle-pop 1.15s ease-out forwards; }
+    @keyframes sparkle-pop { 0% { opacity: 0; transform: translate(0,0) scale(.3) rotate(0); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(100deg); } }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr .8fr; gap: 16px; }
+      .hero-art { min-height: 350px; }
+      .reflection-grid { grid-template-columns: repeat(2, 1fr); }
+      .wish-shell { grid-template-columns: 1fr; gap: 20px; }
+      .wish-seal { display: none; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .nav-wrap { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 66px; padding: 17px 22px 22px; flex-direction: column; align-items: stretch; gap: 0; background: rgba(18,13,13,.98); border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 5px; }
+      .nav-cta { text-align: center; margin-top: 8px; }
+      .hero { min-height: auto; }
+      .hero-inner { grid-template-columns: 1fr; padding-block: 75px 76px; gap: 4px; }
+      .hero-copy { text-align: center; }
+      .hero-kicker { letter-spacing: .18em; }
+      h1 { font-size: clamp(2.55rem, 12vw, 4.25rem); }
+      .hero-lead { margin-inline: auto; font-size: .97rem; }
+      .hero-actions { justify-content: center; }
+      .hero-note { margin-top: 18px; }
+      .hero-art { min-height: 300px; margin-top: 7px; }
+      .halo { width: min(76vw, 310px); }
+      .hero-medallion { width: 205px; min-width: 205px; }
+      .medallion-year { font-size: 3.5rem; }
+      .hero::after { font-size: 58vw; bottom: -25px; right: -10px; }
+      .countdown-band { margin-top: -18px; }
+      .countdown-card { grid-template-columns: 1fr; padding: 22px 17px; gap: 16px; text-align: center; }
+      .countdown { justify-content: center; gap: 7px; }
+      .time-unit { min-width: 58px; }
+      .section { padding-block: 78px; }
+      .section-heading { margin-bottom: 38px; }
+      .intro-quote { margin-bottom: 34px; }
+      .reflection-grid { gap: 11px; }
+      .reflection-card { min-height: 210px; padding: 20px 17px; }
+      .reflection-card p { font-size: .82rem; }
+      .reflection-note { padding: 18px 19px; font-size: .9rem; }
+      .blessing-grid { grid-template-columns: 1fr; gap: 12px; }
+      .blessing-card, .blessing-card summary { min-height: 0; }
+      .blessing-card summary { padding: 22px 23px; }
+      .blessing-card h3 { margin-top: 10px; }
+      .blessing-more { padding-top: 13px; }
+      .blessing-detail { padding: 0 23px 22px; }
+      .outlook-grid { grid-template-columns: 1fr; }
+      .outlook-item { padding: 20px; }
+      .wish-shell { padding: 24px 18px; }
+      .wish-actions .btn { flex: 1 1 auto; }
+      .closing { padding-block: 75px; }
+      .closing::before { left: -18px; font-size: 5rem; }
+      .closing::after { right: 0; font-size: 3.5rem; }
+      .back-top { right: 14px; bottom: 14px; }
+    }
+    @media (max-width: 380px) {
+      .reflection-card { padding: 17px 14px; }
+      .reflection-card h3 { font-size: 1.1rem; }
+      .time-unit { min-width: 50px; }
+      .time-unit strong { font-size: 1.5rem; }
+      .btn { padding-inline: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="歲末新章，回到首頁">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>歲末・新章</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">選單 ☰</button>
+      <nav class="nav-links" id="mainNav" aria-label="主要導覽">
+        <a href="#reflection">回顧 2026</a>
+        <a href="#blessings">新年祝福</a>
+        <a href="#outlook">展望 2027</a>
+        <a class="nav-cta" href="#wish">寫下願望　✦</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">A YEAR TO REMEMBER · A NEW YEAR TO BEGIN</p>
+          <h1 id="heroTitle">謝謝 2026<span class="year-line">迎接更好的 2027</span></h1>
+          <p class="hero-lead">把今年的故事收進心裡，把明年的希望帶在身邊。<br>願每一份努力都有回響，每一個平凡的日子，都能閃閃發亮。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#reflection">回顧這一年的美好 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-outline" href="#wish">寫下新年願望 <span aria-hidden="true">✧</span></a>
+          </div>
+          <p class="hero-note">願你帶著感謝告別，也帶著期待出發。</p>
+        </div>
+        <div class="hero-art" aria-label="金色星光環繞著 2027 的新年徽章" role="img">
+          <div class="halo"></div>
+          <span class="orbit-star star-a" aria-hidden="true">✦</span>
+          <span class="orbit-star star-b" aria-hidden="true">✧</span>
+          <span class="orbit-star star-c" aria-hidden="true">✦</span>
+          <span class="orbit-star star-d" aria-hidden="true">✧</span>
+          <div class="hero-medallion">
+            <span class="medallion-small">A BRAND NEW CHAPTER</span>
+            <span class="medallion-year">2027</span>
+            <span class="medallion-caption">平安・喜樂・盼望</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container countdown-band" aria-label="迎接 2027 新年倒數">
+      <div class="countdown-card" id="countdownCard">
+        <div>
+          <p class="countdown-label">距離嶄新的 2027</p>
+          <p class="countdown-sub">每一次倒數，都是向希望靠近一步。</p>
+        </div>
+        <div class="countdown" id="countdown" aria-live="off">
+          <div class="time-unit"><strong id="days">--</strong><span>天</span></div>
+          <div class="time-unit"><strong id="hours">--</strong><span>時</span></div>
+          <div class="time-unit"><strong id="minutes">--</strong><span>分</span></div>
+          <div class="time-unit"><strong id="seconds">--</strong><span>秒</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="reflection">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">LOOK BACK WITH GRATITUDE</span>
+          <h2>把 2026，收藏成值得珍惜的回憶</h2>
+          <p>這一年，也許不全然容易，但每一步都讓我們成為今天的自己。</p>
+          <div class="gold-rule"></div>
+        </div>
+        <p class="intro-quote">有些日子帶來了<em>喜悅</em>，有些日子教會我們<em>堅強</em>。<br>回頭看看，走過的每一步，都有它的意義。</p>
+        <div class="reflection-grid">
+          <article class="reflection-card" data-number="01">
+            <span class="reflection-icon" aria-hidden="true">✧</span>
+            <h3>勇敢嘗試</h3>
+            <p>那些曾經猶豫、最後仍決定踏出去的時刻，都是值得為自己鼓掌的勇氣。</p>
+          </article>
+          <article class="reflection-card" data-number="02">
+            <span class="reflection-icon" aria-hidden="true">❖</span>
+            <h3>持續成長</h3>
+            <p>不必每一天都很厲害，只要願意學習、願意修正，就已經比昨天更進一步。</p>
+          </article>
+          <article class="reflection-card" data-number="03">
+            <span class="reflection-icon" aria-hidden="true">♡</span>
+            <h3>珍惜相遇</h3>
+            <p>謝謝每一個陪伴、理解與支持的人。因為有你，許多平凡時刻有了溫度。</p>
+          </article>
+          <article class="reflection-card" data-number="04">
+            <span class="reflection-icon" aria-hidden="true">☼</span>
+            <h3>感謝日常</h3>
+            <p>一頓安心的飯、一句關心、一段好好休息的時間，都是生活送來的小禮物。</p>
+          </article>
+        </div>
+        <div class="reflection-note">給自己一個肯定：不論今年的成果有多大或多小，你願意走到這裡，就已經很不簡單。請記得，也要好好感謝一路努力的自己。</div>
+      </div>
+    </section>
+
+    <section class="section blessings-section" id="blessings">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">WISHES FOR YOU</span>
+          <h2>把最真摯的祝福，送給重要的人</h2>
+          <p>點選祝福卡片，展開一段想送給自己或身邊親友的話。</p>
+          <div class="gold-rule"></div>
+        </div>
+        <div class="blessing-grid">
+          <details class="blessing-card">
+            <summary>
+              <span class="blessing-symbol" aria-hidden="true">✧</span>
+              <h3>健康平安</h3>
+              <p>願每一天都有照顧自己的餘裕。</p>
+              <span class="blessing-more">展開祝福　＋</span>
+            </summary>
+            <div class="blessing-detail">願你身體健康、心情安穩，忙碌時懂得休息，疲憊時有人關心。三餐好好吃，夜晚好好睡，平安就是一年最珍貴的禮物。</div>
+          </details>
+          <details class="blessing-card">
+            <summary>
+              <span class="blessing-symbol" aria-hidden="true">♡</span>
+              <h3>幸福相伴</h3>
+              <p>願愛與陪伴，成為生活裡的光。</p>
+              <span class="blessing-more">展開祝福　＋</span>
+            </summary>
+            <div class="blessing-detail">願你被溫柔以待，也有力量溫柔待人。珍惜相聚的時光，記得說出感謝與在乎，讓每一份真心都能被好好接住。</div>
+          </details>
+          <details class="blessing-card">
+            <summary>
+              <span class="blessing-symbol" aria-hidden="true">✦</span>
+              <h3>工作順心</h3>
+              <p>願付出的努力，都能慢慢開花。</p>
+              <span class="blessing-more">展開祝福　＋</span>
+            </summary>
+            <div class="blessing-detail">願你在工作與學習中找到方向，遇到挑戰時有解決問題的智慧，努力時有值得期待的成果，也能保留生活的平衡。</div>
+          </details>
+          <details class="blessing-card">
+            <summary>
+              <span class="blessing-symbol" aria-hidden="true">☼</span>
+              <h3>勇敢追夢</h3>
+              <p>願心裡的目標，都有開始的勇氣。</p>
+              <span class="blessing-more">展開祝福　＋</span>
+            </summary>
+            <div class="blessing-detail">願你不因一時的挫折否定自己。把遠大的夢想拆成一步一步的小行動，走得慢沒有關係，只要仍朝著喜歡的方向前進。</div>
+          </details>
+          <details class="blessing-card">
+            <summary>
+              <span class="blessing-symbol" aria-hidden="true">❀</span>
+              <h3>心想事成</h3>
+              <p>願期待的好事，在合適的時候到來。</p>
+              <span class="blessing-more">展開祝福　＋</span>
+            </summary>
+            <div class="blessing-detail">願你有等待好事發生的耐心，也有為自己創造機會的行動力。願每個認真許下的心願，都能找到實現的道路。</div>
+          </details>
+          <details class="blessing-card">
+            <summary>
+              <span class="blessing-symbol" aria-hidden="true">☾</span>
+              <h3>自在喜樂</h3>
+              <p>願日子有光，也有從容的步調。</p>
+              <span class="blessing-more">展開祝福　＋</span>
+            </summary>
+            <div class="blessing-detail">願你不必事事完美，也不必總是勉強自己。能在忙碌中找到片刻安靜，在平凡裡發現小小快樂，就是很好的生活。</div>
+          </details>
+        </div>
+        <div style="text-align:center; margin-top:34px;">
+          <button class="btn btn-outline" id="randomWishBtn" type="button">抽一張今日祝福　✧</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="outlook">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">A BRIGHTER 2027</span>
+          <h2>2027，讓期待成為行動</h2>
+          <p>新的一年，不求每件事都完美，只希望比昨天更靠近理想中的自己。</p>
+          <div class="gold-rule"></div>
+        </div>
+        <div class="outlook-grid">
+          <article class="outlook-item">
+            <div class="outlook-number">01</div>
+            <div><h3>照顧身心，累積健康</h3><p>安排規律作息，保持適度活動，也記得留一些時間給休息與喜歡的事。</p><span class="outlook-action">從每天照顧自己開始 →</span></div>
+          </article>
+          <article class="outlook-item">
+            <div class="outlook-number">02</div>
+            <div><h3>持續學習，保持好奇</h3><p>學一項新技能、讀一本好書，或嘗試一種不同的方法，讓自己持續成長。</p><span class="outlook-action">讓每一次學習都有累積 →</span></div>
+          </article>
+          <article class="outlook-item">
+            <div class="outlook-number">03</div>
+            <div><h3>專注目標，踏實前進</h3><p>選出真正重要的事，設定可實踐的小步驟，定期回頭檢視並調整方向。</p><span class="outlook-action">把想做的事開始做 →</span></div>
+          </article>
+          <article class="outlook-item">
+            <div class="outlook-number">04</div>
+            <div><h3>珍惜關係，分享美好</h3><p>多一點陪伴、多一點傾聽，也勇敢表達感謝，讓重要的人知道他們很重要。</p><span class="outlook-action">把心意化成日常 →</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wish-section" id="wish">
+      <div class="container">
+        <div class="wish-shell">
+          <div class="wish-copy">
+            <span class="eyebrow">MAKE A WISH</span>
+            <h2>寫給 2027 的自己</h2>
+            <p>不用一次想好所有答案。選一件想開始的事、一個想珍惜的人，或一個想成為的樣子，讓這份心願成為新一年的起點。</p>
+            <div class="wish-seal" aria-hidden="true">心願<br>成真</div>
+          </div>
+          <form class="wish-form" id="wishForm">
+            <div>
+              <label class="field-label" for="wishName">這份心願屬於誰？（選填）</label>
+              <input class="field-input" id="wishName" name="wishName" maxlength="30" placeholder="例如：給未來的自己">
+            </div>
+            <div>
+              <label class="field-label" for="wishText">我在 2027 年最想完成的一件事</label>
+              <textarea class="field-textarea" id="wishText" name="wishText" maxlength="300" placeholder="寫下你的願望、期待，或想對自己說的一句話……"></textarea>
+              <div class="field-help"><span>真心寫下就很好，不需要完美。</span><span id="charCount">0 / 300</span></div>
+            </div>
+            <div>
+              <span class="field-label">我想為自己做的三件小事</span>
+              <div class="goal-list">
+                <label class="goal-row"><input type="checkbox" id="goalCheck1"><input class="field-input" id="goal1" maxlength="80" placeholder="第一件：例如每週運動兩次" aria-label="第一件新年小目標"></label>
+                <label class="goal-row"><input type="checkbox" id="goalCheck2"><input class="field-input" id="goal2" maxlength="80" placeholder="第二件：例如每月讀完一本書" aria-label="第二件新年小目標"></label>
+                <label class="goal-row"><input type="checkbox" id="goalCheck3"><input class="field-input" id="goal3" maxlength="80" placeholder="第三件：例如多陪伴家人" aria-label="第三件新年小目標"></label>
+              </div>
+            </div>
+            <div class="wish-actions">
+              <button class="btn btn-primary btn-small" type="submit">保存我的心願　✦</button>
+              <button class="btn btn-outline btn-small" type="button" id="downloadWish">下載心願卡</button>
+              <button class="btn btn-outline btn-small" type="button" id="shareWish">分享祝福</button>
+            </div>
+            <p class="status-message" id="wishStatus" role="status" aria-live="polite"></p>
+            <p class="privacy-note">🔒 你的心願只保存在這台裝置的瀏覽器中，不會傳送到網站伺服器。清除瀏覽器資料可能會讓紀錄消失。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closingTitle">
+      <span class="eyebrow">SEE YOU IN THE NEW YEAR</span>
+      <h2 id="closingTitle">新的一年，願我們都能<br><span class="gold-text">成為更喜歡的自己。</span></h2>
+      <p>謝謝 2026 年所有的相遇與經歷。願 2027 年的每個清晨，都有重新出發的勇氣；每個夜晚，都有值得感謝的小小幸福。</p>
+      <p class="closing-signature">祝福你　2027 平安・順心・喜樂</p>
+      <div style="margin-top:28px;"><button class="btn btn-primary" id="copyGreeting" type="button">複製新年祝福　↗</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© <span id="footerYear">2026</span> 歲末・新章　｜　願每一份期待，都有發芽的時刻。</div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="回到頁面頂端">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'yearEndWish2027';
+      const $ = (id) => document.getElementById(id);
+      const toast = $('toast');
+      let toastTimer;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      // Mobile navigation
+      const menuToggle = $('menuToggle');
+      const mainNav = $('mainNav');
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.textContent = isOpen ? '關閉 ✕' : '選單 ☰';
+      });
+      mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '選單 ☰';
+      }));
+
+      // Countdown to the beginning of 2027 (browser local time)
+      const newYear = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      const countdown = $('countdown');
+      const countdownCard = $('countdownCard');
+      function updateCountdown() {
+        const remaining = newYear - Date.now();
+        if (remaining <= 0) {
+          countdown.innerHTML = '<p class="countdown-message">2027 已經啟程！願新的一年，平安喜樂、心想事成。</p>';
+          countdownCard.querySelector('.countdown-label').textContent = '新的一年，已經開始';
+          countdownCard.querySelector('.countdown-sub').textContent = '把握今天，讓每個小小行動都成為新的開始。';
+          return;
+        }
+        const day = Math.floor(remaining / 86400000);
+        const hour = Math.floor((remaining % 86400000) / 3600000);
+        const minute = Math.floor((remaining % 3600000) / 60000);
+        const second = Math.floor((remaining % 60000) / 1000);
+        $('days').textContent = String(day).padStart(2, '0');
+        $('hours').textContent = String(hour).padStart(2, '0');
+        $('minutes').textContent = String(minute).padStart(2, '0');
+        $('seconds').textContent = String(second).padStart(2, '0');
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+      $('footerYear').textContent = String(new Date().getFullYear());
+
+      // Expandable blessing cards; keep the labels in sync.
+      document.querySelectorAll('.blessing-card').forEach(card => {
+        card.addEventListener('toggle', () => {
+          const label = card.querySelector('.blessing-more');
+          if (label) label.textContent = card.open ? '收合祝福　－' : '展開祝福　＋';
+        });
+      });
+
+      // Random blessing spotlight
+      const blessingCards = Array.from(document.querySelectorAll('.blessing-card'));
+      $('randomWishBtn').addEventListener('click', () => {
+        const card = blessingCards[Math.floor(Math.random() * blessingCards.length)];
+        blessingCards.forEach(item => { item.open = false; });
+        card.open = true;
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('送給你一份祝福 ✧');
+      });
+
+      // Wish form and local storage
+      const wishText = $('wishText');
+      const wishName = $('wishName');
+      const goalInputs = [ $('goal1'), $('goal2'), $('goal3') ];
+      const goalChecks = [ $('goalCheck1'), $('goalCheck2'), $('goalCheck3') ];
+      function getWishData() {
+        return {
+          name: wishName.value.trim(),
+          wish: wishText.value.trim(),
+          goals: goalInputs.map((input, index) => ({ text: input.value.trim(), done: goalChecks[index].checked })),
+          updatedAt: new Date().toISOString()
+        };
+      }
+      function applyWishData(data) {
+        if (!data || typeof data !== 'object') return;
+        wishName.value = typeof data.name === 'string' ? data.name : '';
+        wishText.value = typeof data.wish === 'string' ? data.wish : '';
+        (Array.isArray(data.goals) ? data.goals : []).slice(0, 3).forEach((goal, index) => {
+          goalInputs[index].value = typeof goal.text === 'string' ? goal.text : '';
+          goalChecks[index].checked = Boolean(goal.done);
+        });
+        $('charCount').textContent = `${wishText.value.length} / 300`;
+      }
+      function loadWish() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) applyWishData(JSON.parse(saved));
+        } catch (error) {
+          console.warn('無法讀取本機心願紀錄：', error);
+        }
+      }
+      wishText.addEventListener('input', () => {
+        $('charCount').textContent = `${wishText.value.length} / 300`;
+      });
+      $('wishForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = getWishData();
+        if (!data.wish && !data.name && data.goals.every(goal => !goal.text)) {
+          $('wishStatus').textContent = '先寫下一句心願或一個小目標，再為它保存吧。';
+          wishText.focus();
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          $('wishStatus').textContent = '已保存！願這份心願陪你踏出新的一步。';
+          showToast('你的 2027 心願已保存 ✦');
+          createSparkles($('wishForm'));
+        } catch (error) {
+          $('wishStatus').textContent = '目前無法保存，可能是瀏覽器儲存空間或權限限制。你仍可下載心願卡備份。';
+        }
+      });
+      loadWish();
+
+      // Export a portable text copy of the wish card
+      $('downloadWish').addEventListener('click', () => {
+        const data = getWishData();
+        const lines = [
+          '✦ 寫給 2027 的自己 ✦',
+          data.name ? `心願屬於：${data.name}` : '',
+          '',
+          '我的新年心願：',
+          data.wish || '（尚未填寫）',
+          '',
+          '我想為自己做的三件小事：',
+          ...data.goals.map((goal, index) => `${index + 1}. [${goal.done ? '✓' : ' '}] ${goal.text || '（尚未填寫）'}`),
+          '',
+          '願 2027 平安、順心、喜樂。',
+          `建立日期：${new Date().toLocaleString('zh-TW')}`
+        ].filter((line, index, arr) => !(line === '' && arr[index - 1] === ''));
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '2027-我的新年心願.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('心願卡已準備下載');
+      });
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        const success = document.execCommand('copy');
+        temp.remove();
+        return success;
+      }
+      function makeShareText() {
+        const data = getWishData();
+        const wishPart = data.wish ? `\n我的 2027 心願：${data.wish}` : '';
+        return `謝謝 2026，迎接更好的 2027！\n願每一份努力都有回響，每一個平凡的日子都能閃閃發亮。\n祝福你健康平安、幸福相伴、工作順心、勇敢追夢。${wishPart}\n\n${location.href}`;
+      }
+      $('shareWish').addEventListener('click', async () => {
+        const text = makeShareText();
+        if (navigator.share) {
+          try { await navigator.share({ title: '謝謝 2026，迎接更好的 2027', text }); }
+          catch (error) { if (error.name !== 'AbortError') showToast('分享功能暫時無法使用'); }
+        } else {
+          try { await copyText(text); showToast('祝福內容已複製，可以分享給朋友了'); }
+          catch (error) { showToast('無法自動複製，請使用瀏覽器分享功能'); }
+        }
+      });
+      $('copyGreeting').addEventListener('click', async () => {
+        const greeting = '謝謝 2026，迎接更好的 2027！願每一份努力都有回響，每一個平凡的日子都能閃閃發亮。祝福你健康平安、幸福相伴、工作順心、勇敢追夢。新的一年，願我們都能成為更喜歡的自己。';
+        try { await copyText(greeting); showToast('新年祝福已複製，傳給重要的人吧！'); }
+        catch (error) { showToast('複製失敗，請手動選取祝福文字'); }
+      });
+
+      // Small celebratory sparkles on save
+      function createSparkles(anchor) {
+        const rect = anchor.getBoundingClientRect();
+        const originX = rect.left + rect.width * .78;
+        const originY = rect.top + Math.min(rect.height * .35, 90);
+        const symbols = ['✦', '✧', '·', '✺', '＊'];
+        for (let i = 0; i < 13; i++) {
+          const item = document.createElement('span');
+          item.className = 'sparkle';
+          item.textContent = symbols[i % symbols.length];
+          item.style.left = `${originX}px`;
+          item.style.top = `${originY}px`;
+          item.style.setProperty('--dx', `${Math.cos(i / 13 * Math.PI * 2) * (35 + Math.random() * 75)}px`);
+          item.style.setProperty('--dy', `${Math.sin(i / 13 * Math.PI * 2) * (35 + Math.random() * 75)}px`);
+          document.body.appendChild(item);
+          window.setTimeout(() => item.remove(), 1300);
+        }
+      }
+
+      // Back-to-top control
+      const backTop = $('backTop');
+      window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 520), { passive: true });
+      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+</body>
+</html>
