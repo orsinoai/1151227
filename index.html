@@ -547,9 +547,9 @@
             <div>
               <span class="field-label">我想為自己做的三件小事</span>
               <div class="goal-list">
-                <label class="goal-row"><input type="checkbox" id="goalCheck1"><input class="field-input" id="goal1" maxlength="80" placeholder="第一件：例如每週運動兩次" aria-label="第一件新年小目標"></label>
-                <label class="goal-row"><input type="checkbox" id="goalCheck2"><input class="field-input" id="goal2" maxlength="80" placeholder="第二件：例如每月讀完一本書" aria-label="第二件新年小目標"></label>
-                <label class="goal-row"><input type="checkbox" id="goalCheck3"><input class="field-input" id="goal3" maxlength="80" placeholder="第三件：例如多陪伴家人" aria-label="第三件新年小目標"></label>
+                <div class="goal-row"><input type="checkbox" id="goalCheck1" aria-label="完成第一件小目標"><input class="field-input" id="goal1" maxlength="80" placeholder="第一件：例如每週運動兩次" aria-label="第一件新年小目標"></div>
+                <div class="goal-row"><input type="checkbox" id="goalCheck2" aria-label="完成第二件小目標"><input class="field-input" id="goal2" maxlength="80" placeholder="第二件：例如每月讀完一本書" aria-label="第二件新年小目標"></div>
+                <div class="goal-row"><input type="checkbox" id="goalCheck3" aria-label="完成第三件小目標"><input class="field-input" id="goal3" maxlength="80" placeholder="第三件：例如多陪伴家人" aria-label="第三件新年小目標"></div>
               </div>
             </div>
             <div class="wish-actions">
@@ -729,7 +729,7 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        URL.revokeObjectURL(url);
+        window.setTimeout(() => URL.revokeObjectURL(url), 1500);
         showToast('心願卡已準備下載');
       });
 
@@ -746,7 +746,8 @@
         temp.select();
         const success = document.execCommand('copy');
         temp.remove();
-        return success;
+        if (!success) throw new Error('瀏覽器不允許複製');
+        return true;
       }
       function makeShareText() {
         const data = getWishData();
