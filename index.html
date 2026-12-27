@@ -255,6 +255,107 @@
     .closing h2 { margin: 17px 0 14px; font-family: var(--serif); font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.4; font-weight: 500; }
     .closing p { max-width: 650px; margin: 0 auto; color: #c9b9a7; }
     .closing-signature { margin-top: 29px !important; color: var(--gold) !important; letter-spacing: .22em; font-size: .82rem; }
+
+    /* Friends / partner sites */
+    .friends-section {
+      border-top: 1px solid rgba(232,189,104,.12);
+      border-bottom: 1px solid rgba(232,189,104,.12);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(139,43,43,.14), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.012), rgba(0,0,0,.08));
+    }
+    .friends-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: -8px;
+    }
+    .friend-card {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 28px 25px 25px;
+      overflow: hidden;
+      border: 1px solid rgba(232,189,104,.2);
+      border-radius: var(--radius, 18px);
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      box-shadow: 0 15px 42px rgba(0,0,0,.12);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .friend-card::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      content: "";
+      opacity: .8;
+    }
+    .friend-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(232,189,104,.52);
+      background: linear-gradient(145deg, rgba(232,189,104,.09), rgba(255,255,255,.025));
+    }
+    .friend-index {
+      color: var(--gold);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+    }
+    .friend-card h3 {
+      margin: 18px 0 7px;
+      color: #f4e8d6;
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+    .friend-address {
+      min-height: 2.8em;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: .82rem;
+      overflow-wrap: anywhere;
+    }
+    .friend-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: auto;
+      padding: 9px 14px;
+      border: 1px solid rgba(232,189,104,.38);
+      border-radius: 999px;
+      color: var(--gold-bright);
+      background: rgba(139,43,43,.16);
+      font-size: .82rem;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .friend-link:hover,
+    .friend-link:focus-visible {
+      border-color: var(--gold);
+      background: rgba(139,43,43,.32);
+    }
+    .friend-link:focus-visible,
+    .friend-card:focus-within {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 4px;
+    }
+    .friends-note {
+      margin: 25px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .78rem;
+    }
+    @media (max-width: 760px) {
+      .friends-grid { grid-template-columns: 1fr; gap: 13px; }
+      .friend-card { padding: 23px 21px; }
+      .friend-address { min-height: 0; margin-bottom: 18px; }
+    }
+
     .site-footer { padding: 21px 24px; border-top: 1px solid rgba(232,189,104,.1); color: #8f8275; text-align: center; font-size: .72rem; }
     .back-top { position: fixed; right: 22px; bottom: 22px; z-index: 80; width: 46px; height: 46px; border: 1px solid rgba(232,189,104,.5); border-radius: 50%; color: var(--gold-bright); background: rgba(25,15,15,.88); box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transform: translateY(10px); transition: .25s; }
     .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
@@ -343,6 +444,7 @@
         <a href="#reflection">回顧 2026</a>
         <a href="#blessings">新年祝福</a>
         <a href="#outlook">展望 2027</a>
+        <a href="#friends">友站交流</a>
         <a class="nav-cta" href="#wish">寫下願望　✦</a>
       </nav>
     </div>
@@ -571,6 +673,49 @@
       <p class="closing-signature">祝福你　2027 平安・順心・喜樂</p>
       <div style="margin-top:28px;"><button class="btn btn-primary" id="copyGreeting" type="button">複製新年祝福　↗</button></div>
     </section>
+
+    <section class="section friends-section" id="friends" aria-labelledby="friendsTitle">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">SHARE THE JOY · FRIEND SITES</span>
+          <h2 id="friendsTitle">讓祝福，<span class="gold-text">在友站之間延續。</span></h2>
+          <p>同一份新年心意，不同的創意呈現。歡迎走訪以下友站，欣賞彼此的作品與祝福。</p>
+          <div class="gold-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="friends-grid">
+          <article class="friend-card">
+            <span class="friend-index">FRIEND SITE 01</span>
+            <h3>yehbochen0225-cmd</h3>
+            <p class="friend-address">yehbochen0225-cmd.github.io</p>
+            <a class="friend-link" href="https://yehbochen0225-cmd.github.io/1151227/" target="_blank" rel="noopener noreferrer" aria-label="開啟 yehbochen0225-cmd 的友站，另開新分頁">
+              前往友站 <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="friend-card">
+            <span class="friend-index">FRIEND SITE 02</span>
+            <h3>qsc556633123321-stack</h3>
+            <p class="friend-address">qsc556633123321-stack.github.io</p>
+            <a class="friend-link" href="https://qsc556633123321-stack.github.io/1151227/" target="_blank" rel="noopener noreferrer" aria-label="開啟 qsc556633123321-stack 的友站，另開新分頁">
+              前往友站 <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="friend-card">
+            <span class="friend-index">FRIEND SITE 03</span>
+            <h3>doraemon88888</h3>
+            <p class="friend-address">doraemon88888.github.io</p>
+            <a class="friend-link" href="https://doraemon88888.github.io/1151227/" target="_blank" rel="noopener noreferrer" aria-label="開啟 doraemon88888 的友站，另開新分頁">
+              前往友站 <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+
+        <p class="friends-note">友站連結將在新分頁開啟，讓你保留目前的新年祝福頁面。</p>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
